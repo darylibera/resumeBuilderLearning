@@ -1,0 +1,82 @@
+{
+  "resumeDatas": [
+    {
+      "fullName": "oiuyutffcghij",
+      "location": "ihgvhbnkml",
+      "jobRole": "Content Writer",
+      "email": "hhkjbm",
+      "contactNumber": "vjvjvvm",
+      "linkedinLink": "jvjvjvvmbv",
+      "githubLink": "bkkbbmbmb",
+      "degree": "kjgjhgvb",
+      "university": "jhgfvhihhv",
+      "year": "0kjvk",
+      "skills": [
+        "Content Writing",
+        "SEO Writing",
+        "Research",
+        "Editing",
+        "Storytelling",
+        "Blog Writing",
+        "Copywriting",
+        "Content Strategy",
+        "Proofreading",
+        "Creative Writing"
+      ],
+      "summary": "Content writer skilled in creating engaging and informative content for websites, blogs, and marketing campaigns with a strong focus on storytelling and clarity.",
+      "id": 7
+    },
+    {
+      "fullName": "cqgwewfrduhfewkdsc",
+      "location": "iufhvugkhv",
+      "jobRole": "Backend Developer",
+      "email": "hvgvbkj",
+      "contactNumber": "kugvhjjjvhgv",
+      "linkedinLink": "ivhcvibjv",
+      "githubLink": " uvuhbvkjhb",
+      "degree": "jhvjhkbmm",
+      "university": "kkbkbjbvj",
+      "year": "vkvkbkbkj",
+      "skills": [
+        "Node.js",
+        "Express.js",
+        "REST API Development",
+        "Database Design",
+        "MongoDB",
+        "SQL",
+        "Authentication & Authorization",
+        "Server Security",
+        "API Integration",
+        "Git"
+      ],
+      "summary": "Backend developer experienced in building secure and scalable server-side applications. Skilled in REST API development, database management, and ensuring application performance and reliability.",
+      "id": 8
+    },
+    {
+      "fullName": "ggvjvuv",
+      "location": "uggvkvhvhv",
+      "jobRole": "Machine Learning Engineer",
+      "email": "iukkbkbkl",
+      "contactNumber": "blkkbjlbjjbj",
+      "linkedinLink": "lhvhjhbmbj",
+      "githubLink": "bblhhbbjhbmn",
+      "degree": "jhjhbjhb",
+      "university": "kggvjhbbjhbjj",
+      "year": "ukhvj,hjhb",
+      "skills": [
+        "Python",
+        "TensorFlow",
+        "PyTorch",
+        "Scikit-learn",
+        "Deep Learning",
+        "Data Preprocessing",
+        "Model Deployment",
+        "Natural Language Processing",
+        "Computer Vision",
+        "MLOps"
+      ],
+      "summary": "Machine learning engineer experienced in developing, training, and deploying machine learning models. Skilled in data preprocessing, model evaluation, and AI-driven solution development.",
+      "id": 9
+    }
+  ]
+}
