@@ -49,7 +49,7 @@ const Preview = ({resumeData}) => {
         >
           Technical Skils
         </Typography>
-        <Box sx={{ fontFamily: "inherit", width:'100%', display:'flex', flexWrap:'wrap' }}>
+        <Box sx={{ fontFamily: "inherit", width:'100%' }}>
           {resumeData?.skills?.map((each)=>(
             <Button variant="text" sx={{color:'#1d7502', fontWeight:600}}>{each}</Button>
           ))}

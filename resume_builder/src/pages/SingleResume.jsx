@@ -21,18 +21,45 @@ import { FaDownload } from "react-icons/fa6";
 import { FiEdit } from "react-icons/fi";
 import { IoArrowBackOutline } from "react-icons/io5";
 import jobRole from "../assets/jobRole.json";
+import summaries from "../assets/summaries.json";
+import jobSkills from "../assets/jobSkills.json";
 
 const SingleResume = () => {
   const { id } = useParams();
-  const [singleData, setSingleData] = useState({});
+  const [singleData, setSingleData] = useState({
+    fullName: "",
+    location: "",
+    jobRole: "",
+    email: "",
+    contactNumber: "",
+    linkedinLink: "",
+    githubLink: "",
+    degree: "",
+    university: "",
+    year: 0,
+    skills: [],
+    summary: "",
+  });
 
   useEffect(() => {
     getSingleResume();
   }, []);
 
+  const [newSkill,setNewSkill]=useState('')
+
   const [open, setOpen] = React.useState(false);
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
+
+
+    const onJobRoleSelect = (role) => {
+    setSingleData({
+      ...singleData,
+      summary: summaries[role],
+      skills: jobSkills[role],
+      jobRole: role,
+    });
+  };
 
   const getSingleResume = async () => {
     try {
@@ -45,6 +72,27 @@ const SingleResume = () => {
       toast.error("resume error");
     }
   };
+
+  const addNewSkill = ()=>{
+    setSingleData({...singleData, skills:[...singleData.skills,newSkill]})
+  }
+
+  const updateResume =async()=>{
+    try {
+      let apiResponse = await axios.put(`http://localhost:3000/resumeDatas/${singleData.id}`, singleData)
+      if (apiResponse.status===200) {
+        toast.success("updated")
+        setOpen(false)
+        getSingleResume()
+      }else{
+        toast.error("Failed to update")
+      }
+    } catch (error) {
+      console.log(error);
+      toast.error('Couldnt update')
+      
+    }
+  }
 
   return (
     <Container
@@ -95,7 +143,7 @@ const SingleResume = () => {
             }}
           >
             <Typography
-               variant="h6"
+              variant="h6"
               sx={{
                 fontWeight: 500,
                 fontFamily: '"Solway", serif',
@@ -109,7 +157,7 @@ const SingleResume = () => {
 
             <Box sx={{ px: 2, pt: 1 }}>
               <Typography
-                 variant="subtitle1"
+                variant="subtitle1"
                 sx={{
                   fontWeight: 500,
                   fontFamily: '"Solway", serif',
@@ -121,17 +169,22 @@ const SingleResume = () => {
               <Box sx={{ p: 1 }}>
                 <TextField
                   sx={{
-                    width: "100%", mb:0.5
+                    width: "100%",
+                    mb: 0.5,
                   }}
                   id="fullName"
                   label="Full Name"
                   variant="standard"
+                  value={singleData.fullName}
+                  onChange={(e)=>setSingleData({...singleData, fullName:e.target.value})}
                 />
                 <TextField
-                  sx={{ width: "100%", mb:0.5 }}
+                  sx={{ width: "100%", mb: 0.5 }}
                   id="location"
                   label="Location"
                   variant="standard"
+                  value={singleData.location}
+                  onChange={(e)=>setSingleData({...singleData, location:e.target.value})}
                 />
                 <FormControl
                   variant="standard"
@@ -148,6 +201,7 @@ const SingleResume = () => {
                     labelId="demo-simple-select-standard-label"
                     id="demo-simple-select-standard"
                     label="Job Role"
+                    value={singleData.jobRole}
                   >
                     {jobRole.jobRoles.map((each, index) => (
                       <MenuItem
@@ -166,7 +220,7 @@ const SingleResume = () => {
 
             <Box sx={{ px: 2, pt: 1 }}>
               <Typography
-                 variant="subtitle1"
+                variant="subtitle1"
                 sx={{
                   fontWeight: 500,
                   fontFamily: '"Solway", serif',
@@ -177,28 +231,36 @@ const SingleResume = () => {
               </Typography>
               <Box sx={{ p: 1 }}>
                 <TextField
-                  sx={{ width: "100%", mb:0.5 }}
+                  sx={{ width: "100%", mb: 0.5 }}
                   id="email"
                   label="Email"
                   variant="standard"
+                  value={singleData.email}
+                  onChange={(e)=>setSingleData({...singleData, email:e.target.value})}
                 />
                 <TextField
-                  sx={{ width: "100%", mb:0.5 }}
+                  sx={{ width: "100%", mb: 0.5 }}
                   id="contactNumber"
                   label="Contact Number"
                   variant="standard"
+                  value={singleData.contactNumber}
+                  onChange={(e)=>setSingleData({...singleData, contactNumber:e.target.value})}
                 />
                 <TextField
-                  sx={{ width: "100%", mb:0.5 }}
+                  sx={{ width: "100%", mb: 0.5 }}
                   id="linkedIn"
                   label="LinkedIn Link"
                   variant="standard"
+                  value={singleData.linkedinLink}
+                  onChange={(e)=>setSingleData({...singleData, linkedinLink:e.target.value})}
                 />
                 <TextField
-                  sx={{ width: "100%", mb:0.5 }}
+                  sx={{ width: "100%", mb: 0.5 }}
                   id="github"
                   label="Github Link"
                   variant="standard"
+                   value={singleData.githubLink}
+                  onChange={(e)=>setSingleData({...singleData, githubLink:e.target.value})}
                 />
               </Box>
             </Box>
@@ -207,7 +269,7 @@ const SingleResume = () => {
 
             <Box sx={{ px: 2, pt: 1 }}>
               <Typography
-                 variant="subtitle1"
+                variant="subtitle1"
                 sx={{
                   fontWeight: 500,
                   fontFamily: '"Solway", serif',
@@ -218,22 +280,28 @@ const SingleResume = () => {
               </Typography>
               <Box sx={{ p: 1 }}>
                 <TextField
-                  sx={{ width: "100%", mb:0.5 }}
+                  sx={{ width: "100%", mb: 0.5 }}
                   id="degree"
                   label="Bachelor's Degree"
                   variant="standard"
+                  value={singleData.degree}
+                  onChange={(e)=>setSingleData({...singleData, degree:e.target.value})}
                 />
                 <TextField
-                  sx={{ width: "100%", mb:0.5 }}
+                  sx={{ width: "100%", mb: 0.5 }}
                   id="college"
                   label="University/College Name"
                   variant="standard"
+                  value={singleData.university}
+                  onChange={(e)=>setSingleData({...singleData, university:e.target.value})}
                 />
                 <TextField
-                  sx={{ width: "100%", mb:0.5 }}
+                  sx={{ width: "100%", mb: 0.5 }}
                   id="GraduationYear"
                   label="Year of Graduation"
                   variant="standard"
+                  value={singleData.year}
+                  onChange={(e)=>setSingleData({...singleData, year:e.target.value})}
                 />
               </Box>
             </Box>
@@ -243,10 +311,10 @@ const SingleResume = () => {
               <Stack
                 direction={"row"}
                 spacing={3}
-                sx={{ alignItems: "center", pb:2 }}
+                sx={{ alignItems: "center", pb: 2 }}
               >
                 <Typography
-                   variant="subtitle1"
+                  variant="subtitle1"
                   sx={{
                     fontWeight: 500,
                     fontFamily: '"Solway", serif',
@@ -261,18 +329,30 @@ const SingleResume = () => {
                   variant="outlined"
                   label="Add a Skill"
                   sx={{ width: "100%" }}
+                  onChange={(e)=>setNewSkill(e.target.value)}
+                  value={newSkill}
                 />
+                <Button onClick={addNewSkill} variant="contained" sx={{ fontSize:{xs:11,sm:13}, bgColor:"green", fontWeight:600}}>ADD</Button>
               </Stack>
-              <Typography variant="subtitle2" sx={{fontFamily:"'Solway',serif"}}>
+              <Typography
+                variant="subtitle2"
+                sx={{ fontFamily: "'Solway',serif" }}
+              >
                 Added Skills:
               </Typography>
+              <Box sx={{ fontFamily: "inherit", width:'100%', display:'flex', flexWrap:'wrap' }}>
+          {singleData?.skills?.map((each)=>(
+            <Button variant="contained" sx={{ fontSize:{xs:11,sm:13}, bgColor:"green", fontWeight:600}}>{each}</Button>
+          ))}
+        </Box>
             </Box>
+            
 
             <Divider sx={{ bgcolor: "#00000067", mt: 1 }} />
 
             <Box sx={{ px: 2, pt: 1 }}>
               <Typography
-                 variant="subtitle1"
+                variant="subtitle1"
                 sx={{
                   fontWeight: 500,
                   fontFamily: '"Solway", serif',
@@ -286,10 +366,13 @@ const SingleResume = () => {
                 id="degree"
                 label="Summary"
                 variant="standard"
+                value={singleData.summary}
+                 onChange={(e)=>setSingleData({...singleData, summary:e.target.value})}
               />
             </Box>
             <Stack direction={"row"} sx={{ justifyContent: "center", my: 2 }}>
               <Button
+              onClick={updateResume}
                 sx={{
                   color: "white",
                   bgcolor: "#000",
